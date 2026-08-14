@@ -1,0 +1,1060 @@
+{
+  "Uuid": "9cbb0f5f-6c23-4a53-b414-8fcb990ce27e",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "Lotus floor example_R25",
+  "ElementResolver": {
+    "ResolutionMap": {
+      "List": {
+        "Key": "List",
+        "Value": "BuiltIn.ds"
+      }
+    }
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "83847ae982524cb388fd190a36d4e264",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "eb35c7d4ce364e4e9db9856dfb56a81d",
+          "Name": "",
+          "Description": "Value of expression at line 1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "[\"Lotus Red\",\n\"Lotus Green\",\n\"Lotus Blue\"];"
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.ElementsOfType, DSRevitNodesUI",
+      "Id": "602b9578c46e49fcabc00953bd8747eb",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "a058c7eae67b4bac869b499f45fed99a",
+          "Name": "element class",
+          "Description": "An element class.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e05b497a75f840ea87e6a7ef1183e2d3",
+          "Name": "elements",
+          "Description": "All elements in the active document of a given class.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "All elements in the active document of a given class."
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.ElementTypes, DSRevitNodesUI",
+      "SelectedIndex": 208,
+      "SelectedString": "Material",
+      "Id": "f9745c44b8254f698d7124c8ff7d3d21",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "0ba4c86d82db4ece8b20ed842fc3d0c5",
+          "Name": "Classes",
+          "Description": "The selected Classes",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "All element subclasses."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "3c0ccfa227bf4227af246a5cac15b82d",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "ee6b8de6dd1e46719efa62a714f37bdf",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "24b4b06428274811bfae32c3e1c8268a",
+          "Name": "string",
+          "Description": "string",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "Revit.Elements.Element.Name",
+      "Replication": "Auto",
+      "Description": "Get the Name of the Element\n\nElement.Name: string"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "0ffc2ec51b3241fbacf7cec4b0ad0bed",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "5a1f2256c59c43cbb049f93c01abeaf9",
+          "Name": "list",
+          "Description": "The list to find the element in.\n\nvar[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "8a4e1fb8191541b68b7a66b1dd607d2a",
+          "Name": "element",
+          "Description": "The element whose index is to be returned.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "f5c172eba7a846bdb2d41e3aa250b2e9",
+          "Name": "int",
+          "Description": "The index of the element in the list. Invalid index -1 will be returned if strict match not found.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.List.IndexOf@var[]..[],var",
+      "Replication": "Auto",
+      "Description": "Returns the index of the element in the given list. Match between given list and target element must be a strict match (i.e. int to int, double to double, string to string, object to object etc.).\n\nList.IndexOf (list: var[]..[], element: var): int"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "831737bca88c4fe199d0e61287a63008",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "32339dd97eaf4b33aef1cfe2fbb4cecf",
+          "Name": "list",
+          "Description": "List to fetch an item from.\n\nvar[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e4126ce2bef945a4bf273f60140e6c17",
+          "Name": "index",
+          "Description": "Index of the item to be fetched.\n\nint",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "3d9c495a22b943faae17bfbdac4f5157",
+          "Name": "item",
+          "Description": "Item in the list at the given index.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.List.GetItemAtIndex@var[]..[],int",
+      "Replication": "Auto",
+      "Description": "Returns an item from the given list that's located at the specified index.\n\nList.GetItemAtIndex (list: var[]..[], index: int): var[]..[]"
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.ElementsOfFamilyType, DSRevitNodesUI",
+      "Id": "f66428f413144fbc92d5c0b2de607756",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "95714ffff94c4f5cabe3c2a085bffd25",
+          "Name": "Family Type",
+          "Description": "The Family Type.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "bc67c98f5a414b7e855ef8f16a179008",
+          "Name": "Elements",
+          "Description": "The list of elements matching the query.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Get all elements of the specified family type from the model."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "c22466ed977b43c08b8e228143526761",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "1b5bdca73dee4d96923692e6d06dea9f",
+          "Name": "familyName",
+          "Description": "The FamilyType's parent Family name.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b2de4c9aaf9e4014a81b1e3928893a54",
+          "Name": "typeName",
+          "Description": "The name of the FamilyType.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "5a3df81967704c7c8f70c4bc90021462",
+          "Name": "FamilyType",
+          "Description": "FamilyType",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "Revit.Elements.FamilyType.ByFamilyNameAndTypeName@string,string",
+      "Replication": "Auto",
+      "Description": "Select a FamilyType give it's family name and type name.\n\nFamilyType.ByFamilyNameAndTypeName (familyName: string, typeName: string): FamilyType"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "6138ebc7cd804beea6833bfc3d542ea3",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "3065ae3669a546d9bf223dd751f169e6",
+          "Name": "",
+          "Description": "Value of expression at line 1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "\"lotus\";"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "bca3a4c7076940e796a228f30cf3d4f1",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "d43e85553c214720925a5c48f4d848f5",
+          "Name": "amount",
+          "Description": "Amount of random numbers the result list will contain.\n\nint",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "acf15351c938445cbefce2521bdad3f5",
+          "Name": "value1",
+          "Description": "Lower end of the range for the random number.\n\ndouble",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "fe8531986f37450da316be2854685898",
+          "Name": "value2",
+          "Description": "Higher end of the range for the random number.\n\ndouble",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "dfe92f1ba3f54b71943f0668a5c0e964",
+          "Name": "seed",
+          "Description": "Seed value for the random number generator.\n\nint",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "05ed371c2c754340b8ef2d9f7dad1dc9",
+          "Name": "number",
+          "Description": "List of random numbers in the range [lower_number, higher_number).",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.Math.RandomList@int,double,double,int",
+      "Replication": "Auto",
+      "Description": "Produces a list containing the given amount of random doubles in the defined range of [lower_number, higher_number) based on an initial seed value.\n\nMath.RandomList (amount: int, value1: double, value2: double, seed: int): var[]..[]"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "a520068cf0dd47dd95744c04de7f6e1b",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "2237f880d4ca4137953873b93d22cc26",
+          "Name": "lotus",
+          "Description": "lotus",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "f41f23a1c12447c39ce583983ad4cf44",
+          "Name": "mats",
+          "Description": "mats",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "df9b5a78046e463d9fc03f4d19c81c11",
+          "Name": "",
+          "Description": "Value of expression at line 1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d422eeb3a24942f9850e111c6b630b57",
+          "Name": "",
+          "Description": "Value of expression at line 3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "1be6833521624d7cb4b5df3d357d5916",
+          "Name": "",
+          "Description": "Value of expression at line 4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "5ac14b2b65254e14aaee139b9dca648f",
+          "Name": "",
+          "Description": "Value of expression at line 5",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "List.Count(lotus)*6;\n\n0;\nList.Count(mats)-1;\n0;"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "92399761650d464297444a3c30a763fc",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "4071032abb6345cb9add11a73baa65d1",
+          "Name": "number",
+          "Description": "Number to round.\n\ndouble",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "63df1f0752e54cb2865da0f902b96c38",
+          "Name": "number",
+          "Description": "Integral value closes to the number.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.Math.Round@double",
+      "Replication": "Auto",
+      "Description": "Rounds a number to the closest integral value. Note that this method returns a double-precision floating-point number instead of an integral type.\n\nMath.Round (number: double): double"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "44adb2e0e03a4060a5de5f6396d3dd96",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "8d008a2d5831405495a844a5f3bd2ae5",
+          "Name": "list",
+          "Description": "List to fetch an item from.\n\nvar[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "2699ac4665a74d948f57256be5762a39",
+          "Name": "index",
+          "Description": "Index of the item to be fetched.\n\nint",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "234c6e152c4545af92e5d9da2a57a295",
+          "Name": "item",
+          "Description": "Item in the list at the given index.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.List.GetItemAtIndex@var[]..[],int",
+      "Replication": "Auto",
+      "Description": "Returns an item from the given list that's located at the specified index.\n\nList.GetItemAtIndex (list: var[]..[], index: int): var[]..[]"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "12e46e8d0c8143929c652af168031e2c",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "98c067547084496eb3002712c64d0430",
+          "Name": "list",
+          "Description": "List to chop into sublists\n\nvar[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "29b1a458e3c04e8e8f440f6dba214cfd",
+          "Name": "lengths",
+          "Description": "Lengths of consecutive sublists to be created from the input list\n\nint[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "4eb094022e504e748ebe32eb73d33396",
+          "Name": "lists",
+          "Description": "Sublists created from the list",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.List.Chop@var[]..[],int[]",
+      "Replication": "Auto",
+      "Description": "Chop a list into a set of consecutive sublists with the specified lengths. List division begins at the top of the list.\n\nList.Chop (list: var[]..[], lengths: int[]): var[]..[]"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "96f6898c07d44ad4bfdb5c1d57805cae",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "254edc724b414d0bb39a4ccdd6610b23",
+          "Name": "",
+          "Description": "Value of expression at line 1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "6;"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "5db13c0354d14fc5b7d6b6a4c616ad56",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "8d09c2b0bea24ea6a0e702c1c3f87d5e",
+          "Name": "",
+          "Description": "Value of expression at line 1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "1..6..1;"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.FromObject, CoreNodeModels",
+      "Id": "b6d82db1ff8042a880597b4988f15d01",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "bb788b70b5e84b1a9cd305289e33c52e",
+          "Name": "object",
+          "Description": "Object to be serialized",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "9b5ec25ad7a04d20bb333013c31aff23",
+          "Name": "string",
+          "Description": "String representation of the object",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Converts an object to a string representation"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "4e0e5eeb995a45699e43f965024cc937",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [
+        {
+          "Id": "965699795ae64fc4b14913b6a82b2da7",
+          "Name": "n",
+          "Description": "n",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "fcf4187b8f464db686b75be76e930dd4",
+          "Name": "",
+          "Description": "Value of expression at line 1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly",
+      "Code": "\"Petal\"+n;"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "ac6e750d725c43499303872ae41c3f31",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "0290754a13644f30afde18f899f00756",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 1,
+          "UseLevels": true,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "deded9aad72e460085df648082d3b24d",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": true,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "a14ec01af2fc4bce9ef9b555e3659cec",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": true,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "ee0a080c4dfa43039aee0f6db559f100",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Replication": "Longest",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "eb35c7d4ce364e4e9db9856dfb56a81d",
+      "End": "8a4e1fb8191541b68b7a66b1dd607d2a",
+      "Id": "c289300b2e2f41beac70c7a66ab97e66",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e05b497a75f840ea87e6a7ef1183e2d3",
+      "End": "ee6b8de6dd1e46719efa62a714f37bdf",
+      "Id": "d2ba162a9b0140e79c9b8e4d01b4b064",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e05b497a75f840ea87e6a7ef1183e2d3",
+      "End": "32339dd97eaf4b33aef1cfe2fbb4cecf",
+      "Id": "3c33b155bff346778a0d8459a330a9bb",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "0ba4c86d82db4ece8b20ed842fc3d0c5",
+      "End": "a058c7eae67b4bac869b499f45fed99a",
+      "Id": "676e87fb779241558dee837602f68aa2",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "24b4b06428274811bfae32c3e1c8268a",
+      "End": "5a1f2256c59c43cbb049f93c01abeaf9",
+      "Id": "e78254084a844e19a73d6924a3f43e52",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "f5c172eba7a846bdb2d41e3aa250b2e9",
+      "End": "e4126ce2bef945a4bf273f60140e6c17",
+      "Id": "0ac0123bd04449c8900daa8d5ee84920",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "3d9c495a22b943faae17bfbdac4f5157",
+      "End": "8d008a2d5831405495a844a5f3bd2ae5",
+      "Id": "03e3e500fd424f3196d6d9ef4e832380",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "3d9c495a22b943faae17bfbdac4f5157",
+      "End": "f41f23a1c12447c39ce583983ad4cf44",
+      "Id": "82951a6c98054e77b81610b56a831081",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "bc67c98f5a414b7e855ef8f16a179008",
+      "End": "2237f880d4ca4137953873b93d22cc26",
+      "Id": "060f102a7d4b42c8805aa16483869c06",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "bc67c98f5a414b7e855ef8f16a179008",
+      "End": "0290754a13644f30afde18f899f00756",
+      "Id": "33cb459fcfec4412a9b01d564ba30d00",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "5a3df81967704c7c8f70c4bc90021462",
+      "End": "95714ffff94c4f5cabe3c2a085bffd25",
+      "Id": "61137b15f609479d86a8787cdea43391",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "3065ae3669a546d9bf223dd751f169e6",
+      "End": "1b5bdca73dee4d96923692e6d06dea9f",
+      "Id": "ac6298c4632c4812b27d73782ec7f7ec",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "3065ae3669a546d9bf223dd751f169e6",
+      "End": "b2de4c9aaf9e4014a81b1e3928893a54",
+      "Id": "82140c3f9fe148deba29c7a898b2b789",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "05ed371c2c754340b8ef2d9f7dad1dc9",
+      "End": "4071032abb6345cb9add11a73baa65d1",
+      "Id": "79316c220c954a109f795b7ba0b5c881",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "df9b5a78046e463d9fc03f4d19c81c11",
+      "End": "d43e85553c214720925a5c48f4d848f5",
+      "Id": "f045c4c35332485e93832b0b0943cf19",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "d422eeb3a24942f9850e111c6b630b57",
+      "End": "acf15351c938445cbefce2521bdad3f5",
+      "Id": "a6321535a35649deb5f5beb630b9be7f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1be6833521624d7cb4b5df3d357d5916",
+      "End": "fe8531986f37450da316be2854685898",
+      "Id": "6536b7ee4059473d9690f47274b523ad",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "5ac14b2b65254e14aaee139b9dca648f",
+      "End": "dfe92f1ba3f54b71943f0668a5c0e964",
+      "Id": "496deb17583f49d99c91a3c436bf3f64",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "63df1f0752e54cb2865da0f902b96c38",
+      "End": "2699ac4665a74d948f57256be5762a39",
+      "Id": "ff2198c5544e437aa46afb523f9951f8",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "234c6e152c4545af92e5d9da2a57a295",
+      "End": "98c067547084496eb3002712c64d0430",
+      "Id": "43055cf6716f48fd9f4f38b12d7449a3",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4eb094022e504e748ebe32eb73d33396",
+      "End": "a14ec01af2fc4bce9ef9b555e3659cec",
+      "Id": "033e2f2602b1442cafa0447c942cb186",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "254edc724b414d0bb39a4ccdd6610b23",
+      "End": "29b1a458e3c04e8e8f440f6dba214cfd",
+      "Id": "aa27f122689d441e82d89c65800385e9",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "8d09c2b0bea24ea6a0e702c1c3f87d5e",
+      "End": "bb788b70b5e84b1a9cd305289e33c52e",
+      "Id": "f0cb01e24593459ab71838ee39fb37ef",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9b5ec25ad7a04d20bb333013c31aff23",
+      "End": "965699795ae64fc4b14913b6a82b2da7",
+      "Id": "955ed3947322407f95f5ba1a8c76d84e",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "fcf4187b8f464db686b75be76e930dd4",
+      "End": "deded9aad72e460085df648082d3b24d",
+      "Id": "9d3df3a539b64f89a211a33e19512780",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": null,
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "3.3",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "8.2",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.3.0.6316",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "83847ae982524cb388fd190a36d4e264",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 797.4054904588655,
+        "Y": 361.8389843151889
+      },
+      {
+        "Id": "602b9578c46e49fcabc00953bd8747eb",
+        "Name": "All Elements of Class",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 428.40549045886553,
+        "Y": 115.8389843151889
+      },
+      {
+        "Id": "f9745c44b8254f698d7124c8ff7d3d21",
+        "Name": "Element Classes",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 140.40549045886553,
+        "Y": 116.8389843151889
+      },
+      {
+        "Id": "3c0ccfa227bf4227af246a5cac15b82d",
+        "Name": "Element.Name",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 772.4054904588655,
+        "Y": 223.8389843151889
+      },
+      {
+        "Id": "0ffc2ec51b3241fbacf7cec4b0ad0bed",
+        "Name": "List.IndexOf",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1126.4054904588656,
+        "Y": 285.8389843151889
+      },
+      {
+        "Id": "831737bca88c4fe199d0e61287a63008",
+        "Name": "List.GetItemAtIndex",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1425.4054904588656,
+        "Y": 115.8389843151889
+      },
+      {
+        "Id": "f66428f413144fbc92d5c0b2de607756",
+        "Name": "All Elements of Family Type",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1425.901402481657,
+        "Y": -327.2659830180085
+      },
+      {
+        "Id": "c22466ed977b43c08b8e228143526761",
+        "Name": "FamilyType.ByFamilyNameAndTypeName",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 981.5873551829006,
+        "Y": -329.5827430467551
+      },
+      {
+        "Id": "6138ebc7cd804beea6833bfc3d542ea3",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 732.133629106374,
+        "Y": -312.30768483344946
+      },
+      {
+        "Id": "bca3a4c7076940e796a228f30cf3d4f1",
+        "Name": "Math.RandomList",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2184.7669549505326,
+        "Y": -190.48439413770126
+      },
+      {
+        "Id": "a520068cf0dd47dd95744c04de7f6e1b",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1817.8867984251078,
+        "Y": -172.7371042513521
+      },
+      {
+        "Id": "92399761650d464297444a3c30a763fc",
+        "Name": "Math.Round",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2485.4228160174216,
+        "Y": -188.16981283258673
+      },
+      {
+        "Id": "44adb2e0e03a4060a5de5f6396d3dd96",
+        "Name": "List.GetItemAtIndex",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 2942.7293690890683,
+        "Y": 113.11450448520384
+      },
+      {
+        "Id": "12e46e8d0c8143929c652af168031e2c",
+        "Name": "List.Chop",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3465.5458465720935,
+        "Y": 111.20111802533643
+      },
+      {
+        "Id": "96f6898c07d44ad4bfdb5c1d57805cae",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3221.4877383245275,
+        "Y": 214.166033430246
+      },
+      {
+        "Id": "5db13c0354d14fc5b7d6b6a4c616ad56",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3014.699091015691,
+        "Y": -143.61295787860286
+      },
+      {
+        "Id": "b6d82db1ff8042a880597b4988f15d01",
+        "Name": "String from Object",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3220.7512355408744,
+        "Y": -142.9730786509789
+      },
+      {
+        "Id": "4e0e5eeb995a45699e43f965024cc937",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3470.55313322078,
+        "Y": -141.74413078916177
+      },
+      {
+        "Id": "ac6e750d725c43499303872ae41c3f31",
+        "Name": "Element.SetParameterByName",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3993.919821843539,
+        "Y": -333.6256105604743
+      }
+    ],
+    "Annotations": [],
+    "X": 55.19193172198811,
+    "Y": 311.96567660108815,
+    "Zoom": 0.21591575533977597
+  }
+}
